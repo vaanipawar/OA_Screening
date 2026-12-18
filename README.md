@@ -1,4 +1,6 @@
-# Sahayak — OA Early Screening (Prototype)
+# Sahayak — Knee Osteoarthritis Screening (Prototype)
+
+**At a glance:** Flask + SQLite app with a fine-tuned DenseNet121 (about 90% accuracy, 0.965 AUC on a held-out test set, Normal vs Osteoarthritis) that gives a risk read-out from a knee X-ray, built for health camps. Stack: PyTorch, Flask, SQLite, Jinja2, Chart.js.
 
 This is a small screening tool for catching early signs of knee
 osteoarthritis in community health settings — the kind of thing an
@@ -62,18 +64,17 @@ This pulls in Flask, PyTorch, torchvision, and Pillow. PyTorch is a
 chunky download (a few hundred MB), so don't panic if it takes a
 minute or two.
 
-**2. Get the trained model in place.**
+**2. Check the trained model is in place.**
 
-The model itself isn't bundled with this code — it lives wherever you
-trained it (Google Colab, most likely). Find `oa_densenet_best.pt` in
-your Google Drive and drop it into:
+The trained checkpoint is included in this repo at:
 
 ```
 oa_screening/models/oa_densenet_best.pt
 ```
 
-That exact filename, that exact folder. `models/README_MODEL.md` has
-more detail if you ever retrain with a different setup.
+If you retrain it (for example in Google Colab), replace that file with
+the same name in the same folder. `models/README_MODEL.md` has more
+detail if you retrain with a different setup.
 
 **3. Run it.**
 
